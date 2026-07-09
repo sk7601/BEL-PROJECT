@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BEL Portal</title>
+    <!-- FontAwesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* Reset and Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f0f4f8;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      :root {
+        --primary-blue: #002255;
+        --secondary-blue: #003377;
+        --light-blue: #0066cc;
+        --text-dark: #001f4d;
+        --border-color: #d1daf0;
+      }
+
+      /* Main Header */
+      .main-header {
+        background-color: var(--primary-blue);
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .logo-img {
+        height: 48px;
+        width: auto;
+        object-fit: contain;
+        display: block;
+      }
+
+      .title-text h1 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      .title-text p {
+        font-size: 0.85rem;
+        opacity: 0.8;
+      }
+
+      .admin-login {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.95rem;
+        padding-left: 20px;
+        border-left: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .admin-login i {
+        font-size: 1.6rem;
+      }
+
+      /* Sub Navigation */
+      .sub-nav {
+        background-color: var(--secondary-blue);
+        display: flex;
+        border-bottom: 2px solid #001a3e;
+      }
+
+      .nav-item {
+        flex: 1;
+        text-align: center;
+        color: white;
+        text-decoration: none;
+        padding: 14px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        transition: background 0.2s;
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .nav-item:last-child {
+        border-right: none;
+      }
+
+      .nav-item:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      /* App Layout Grid */
+      .app-container {
+        display: flex;
+        flex: 1;
+        padding: 20px;
+        gap: 20px;
+      }
+
+      /* Sidebar Styling */
+      .sidebar {
+        width: 240px;
+        background-color: #fcfdfe;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sidebar-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 20px;
+        color: #445577;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+        border-bottom: 1px solid #edf2f9;
+        transition: all 0.2s;
+        cursor: pointer;
+      }
+
+      .sidebar-item i {
+        font-size: 1.3rem;
+        width: 25px;
+        text-align: center;
+      }
+
+      .sidebar-item:hover,
+      .sidebar-item.active {
+        background-color: #f0f5ff;
+        color: var(--secondary-blue);
+      }
+
+      .sidebar-item.active {
+        border-left: 4px solid var(--light-blue);
+        padding-left: 16px;
+      }
+
+      /* Main Content Panel with Watermark */
+      .main-content {
+        flex: 1;
+        background-color: #ffffff;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+        position: relative;
+        background-image: url("bel.png");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 40%;
+      }
+
+      .main-content::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(255, 255, 255, 0.92);
+        z-index: 1;
+      }
+
+      .welcome-box {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        max-width: 600px;
+        width: 100%;
+      }
+
+      .decorative-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      .decorative-top .line {
+        height: 1px;
+        background-color: #b0c4de;
+        width: 80px;
+      }
+
+      .wing-icon {
+        color: #778899;
+        font-size: 1.2rem;
+      }
+
+      .welcome-title {
+        font-size: 4rem;
+        color: var(--text-dark);
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .welcome-subtitle {
+        font-size: 1.8rem;
+        color: var(--text-dark);
+        margin: 10px 0;
+        font-weight: 500;
+      }
+
+      .dept-title {
+        font-size: 3.2rem;
+        color: var(--text-dark);
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+
+      .decorative-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 35px;
+      }
+
+      .blue-line {
+        height: 2px;
+        background-color: var(--light-blue);
+        width: 120px;
+      }
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        background-color: var(--light-blue);
+        border-radius: 50%;
+      }
+
+      .main-footer {
+        background-color: var(--primary-blue);
+        color: white;
+        text-align: center;
+        padding: 12px;
+        font-size: 0.85rem;
+        opacity: 0.9;
+      }
+
+      /* Modal Overlay & Blur Effects */
+      .site-wrapper {
+        transition: filter 0.3s ease;
+      }
+
+      .site-wrapper.blurred {
+        filter: blur(5px);
+        pointer-events: none;
+      }
+
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 15, 40, 0.45);
+        z-index: 9999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
+
+      .modal-overlay.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .modal-box {
+        background-color: #ffffff;
+        width: 100%;
+        max-width: 420px;
+        padding: 30px;
+        border-radius: 6px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        border: 1px solid var(--border-color);
+        transform: translateY(-20px);
+        transition: transform 0.3s ease;
+      }
+
+      .modal-overlay.active .modal-box {
+        transform: translateY(0);
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        border-bottom: 2px solid #f0f4f8;
+        padding-bottom: 12px;
+      }
+
+      .modal-header h3 {
+        color: var(--text-dark);
+        font-size: 1.3rem;
+        font-weight: 700;
+      }
+
+      .modal-header h3 i {
+        color: var(--light-blue);
+        margin-right: 5px;
+      }
+
+      .close-btn {
+        background: none;
+        border: none;
+        font-size: 2rem;
+        color: #8899a6;
+        cursor: pointer;
+        line-height: 1;
+      }
+
+      .close-btn:hover {
+        color: #ff3344;
+      }
+
+      .modal-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .form-group label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #445577;
+      }
+
+      .form-group input {
+        padding: 12px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        font-size: 0.95rem;
+        outline: none;
+      }
+
+      .form-group input:focus {
+        border-color: var(--light-blue);
+        box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.15);
+      }
+
+      .login-submit-btn {
+        background-color: var(--secondary-blue);
+        color: white;
+        border: none;
+        padding: 14px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+
+      .login-submit-btn:hover {
+        background-color: var(--primary-blue);
+      }
+
+      /* Error Message Box styling */
+      .error-message {
+        color: #d9383a;
+        background-color: #fdf2f2;
+        padding: 10px;
+        border-left: 4px solid #d9383a;
+        border-radius: 4px;
+        font-size: 0.88rem;
+        display: none;
+        margin-bottom: 15px;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Main Site Wrapper (Gets blurred when modal activates) -->
+    <div id="page-wrapper" class="site-wrapper">
+      <header class="main-header">
+        <div class="logo-area">
+          <img src="bel.png" alt="BEL Emblem" class="logo-img" />
+          <div class="title-text">
+            <h1>BEL PORTAL</h1>
+            <p>Bharat Electronics Limited</p>
+          </div>
+        </div>
+        <div class="admin-login" id="admin-login-btn">
+          <i class="fa-solid fa-circle-user"></i>
+          <span>Admin Login</span>
+        </div>
+      </header>
+
+      <nav class="sub-nav">
+        <a href="#" class="nav-item"
+          ><i class="fa-solid fa-chart-bar"></i> Annual Report</a
+        >
+        <a href="#" class="nav-item"
+          ><i class="fa-solid fa-folder-open"></i> Codification Projects</a
+        >
+        <a href="#" class="nav-item"
+          ><i class="fa-solid fa-envelope"></i> Contact Us</a
+        >
+      </nav>
+
+      <div class="app-container">
+        <aside class="sidebar">
+          <div class="sidebar-item active" id="user-login-btn">
+            <i class="fa-solid fa-user"></i>
+            <span>User Login</span>
+          </div>
+          <a href="#" class="sidebar-item">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Post Performance</span>
+          </a>
+          <a href="#" class="sidebar-item">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>About</span>
+          </a>
+        </aside>
+
+        <main class="main-content">
+          <div class="welcome-box">
+            <div class="decorative-top">
+              <span class="line"></span>
+              <i class="fa-solid fa-feather-pointed wing-icon"></i>
+              <span class="line"></span>
+            </div>
+
+            <h2 class="welcome-title">Welcome</h2>
+            <p class="welcome-subtitle">to</p>
+            <h3 class="dept-title">BEL Department</h3>
+
+            <div class="decorative-bottom">
+              <span class="blue-line"></span>
+              <span class="dot"></span>
+              <span class="blue-line"></span>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <footer class="main-footer">
+        <p>&copy; 2026 BEL Department. All Rights Reserved.</p>
+      </footer>
+    </div>
+
+    <!-- Official Login Modal Pop-up Layout -->
+    <div id="login-modal" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>
+            <i class="fa-solid fa-lock"></i>
+            <span id="modal-title-type">Official</span> Gateway
+          </h3>
+          <button class="close-btn" id="close-login-btn">&times;</button>
+        </div>
+
+        <!-- JavaScript targets this alert box if credentials fail -->
+        <div id="login-error" class="error-message"></div>
+
+        <form class="modal-form" id="portalLoginForm">
+          <div class="form-group">
+            <label for="userid"
+              ><i class="fa-solid fa-id-badge"></i> User ID / Employee ID</label
+            >
+            <input
+              type="text"
+              id="userid"
+              required
+              placeholder="e.g., BEL10245"
+              autocomplete="off"
+            />
+          </div>
+          <div class="form-group">
+            <label for="password"
+              ><i class="fa-solid fa-key"></i> Password</label
+            >
+            <input
+              type="password"
+              id="password"
+              required
+              placeholder="••••••••"
+            />
+          </div>
+          <button type="submit" class="login-submit-btn">
+            Authenticate System
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/login.js"></script>
+  </body>
+</html>

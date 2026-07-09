@@ -1,0 +1,47 @@
+# BEL Enterprise — Git Ignore
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Uploads & generated files
+/uploads/*
+!/uploads/.gitkeep
+/documents/*
+!/documents/.gitkeep
+/reports/*
+!/reports/.gitkeep
+/storage/*
+!/storage/.gitkeep
+
+# Legacy Node data
+/data/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+/logs/
+
+# Composer
+composer.phar
+
+# Temporary
+/tmp/
+*.tmp
+*.cache

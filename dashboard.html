@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BEL Project Management Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.datatables.net/1.13.7/css/jquery.dataTables.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css"
+    />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <!-- BEL watermark background -->
+    <div class="bel-watermark" aria-hidden="true"></div>
+
+    <div class="pm-app" id="pm-app">
+      <!-- ========== LEFT SIDEBAR ========== -->
+      <aside class="pm-sidebar" id="pm-sidebar">
+        <div class="pm-sidebar-brand">
+          <img src="bel.png" alt="BEL Logo" class="pm-logo" />
+          <div>
+            <strong>BEL PORTAL</strong>
+            <span>Project Management</span>
+          </div>
+        </div>
+        <nav class="pm-nav">
+          <a href="#" class="pm-nav-item active" data-view="dashboard">
+            <i class="fa-solid fa-gauge-high"></i><span>Dashboard</span>
+          </a>
+          <a href="#" class="pm-nav-item" data-view="projects">
+            <i class="fa-solid fa-diagram-project"></i><span>Projects</span>
+          </a>
+          <a href="#" class="pm-nav-item" data-view="analytics">
+            <i class="fa-solid fa-chart-line"></i><span>Analytics</span>
+          </a>
+          <a href="#" class="pm-nav-item" data-view="reports">
+            <i class="fa-solid fa-file-lines"></i><span>Reports</span>
+          </a>
+          <a href="#" class="pm-nav-item" data-view="excel">
+            <i class="fa-solid fa-file-excel"></i><span>Excel Data</span>
+          </a>
+          <a href="#" class="pm-nav-item" data-view="timeline">
+            <i class="fa-solid fa-bars-staggered"></i><span>Timeline</span>
+          </a>
+          <a href="#" class="pm-nav-item" data-view="calendar">
+            <i class="fa-solid fa-calendar-days"></i><span>Calendar</span>
+          </a>
+          <a href="#" class="pm-nav-item" data-view="tasks">
+            <i class="fa-solid fa-list-check"></i><span>Tasks</span>
+          </a>
+          <a href="#" class="pm-nav-item" data-view="departments">
+            <i class="fa-solid fa-building"></i><span>Departments</span>
+          </a>
+          <a href="#" class="pm-nav-item" data-view="documents">
+            <i class="fa-solid fa-folder-open"></i><span>Documents</span>
+          </a>
+          <a href="#" class="pm-nav-item" data-view="ai">
+            <i class="fa-solid fa-magnifying-glass-chart"></i><span>AI Assistant</span>
+          </a>
+          <a href="#" class="pm-nav-item" data-view="settings">
+            <i class="fa-solid fa-gear"></i><span>Settings</span>
+          </a>
+          <a href="#" class="pm-nav-item pm-nav-admin" data-view="admin" data-admin-only>
+            <i class="fa-solid fa-shield-halved"></i><span>Admin</span>
+          </a>
+        </nav>
+        <div class="pm-sidebar-footer">
+          <a href="/" class="pm-back-link"><i class="fa-solid fa-arrow-left"></i> BEL Portal Home</a>
+        </div>
+      </aside>
+
+      <!-- ========== MAIN WRAPPER ========== -->
+      <div class="pm-main-wrap">
+        <!-- TOP HEADER -->
+        <header class="pm-header">
+          <button class="pm-sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="pm-header-brand">
+            <img src="bel.png" alt="BEL" class="pm-header-logo" />
+            <div>
+              <h1>Project Management Dashboard</h1>
+              <p>Bharat Electronics Limited &mdash; Defence Systems Division</p>
+            </div>
+          </div>
+          <div class="pm-header-center">
+            <div class="pm-datetime" id="pm-datetime">
+              <i class="fa-regular fa-clock"></i>
+              <span id="datetime-text"></span>
+            </div>
+            <div class="pm-search-box">
+              <i class="fa-solid fa-search"></i>
+              <input type="text" id="header-search" placeholder="Quick search projects..." />
+            </div>
+          </div>
+          <div class="pm-header-actions">
+            <div class="pm-notif-wrap">
+              <button class="pm-icon-btn" id="notif-btn" aria-label="Notifications">
+                <i class="fa-solid fa-bell"></i>
+                <span class="pm-badge" id="notif-count">3</span>
+              </button>
+              <div class="pm-dropdown" id="notif-dropdown">
+                <div class="pm-dropdown-head">Notifications</div>
+                <ul id="notif-list"></ul>
+              </div>
+            </div>
+            <div class="pm-profile-wrap">
+              <button class="pm-profile-btn" id="profile-btn">
+                <i class="fa-solid fa-circle-user"></i>
+                <span id="profile-name">User</span>
+              </button>
+              <div class="pm-dropdown" id="profile-dropdown">
+                <div class="pm-dropdown-head" id="profile-info"></div>
+              </div>
+            </div>
+            <button class="pm-btn pm-btn-logout" id="logout-btn">
+              <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+          </div>
+        </header>
+
+        <!-- CONTENT AREA -->
+        <main class="pm-content">
+          <!-- ===== DASHBOARD VIEW ===== -->
+          <section class="pm-view active" id="view-dashboard">
+            <div class="pm-kpi-grid" id="kpi-grid"></div>
+
+            <div class="pm-chart-grid pm-chart-row-1">
+              <div class="pm-glass-card">
+                <div class="pm-card-head"><h3><i class="fa-solid fa-chart-pie"></i> Project Status</h3></div>
+                <div class="pm-chart-box"><canvas id="chart-status-doughnut"></canvas></div>
+              </div>
+              <div class="pm-glass-card">
+                <div class="pm-card-head"><h3><i class="fa-solid fa-bars-progress"></i> Project Progress</h3></div>
+                <div class="pm-chart-box"><canvas id="chart-progress-bar"></canvas></div>
+              </div>
+              <div class="pm-glass-card">
+                <div class="pm-card-head"><h3><i class="fa-solid fa-building"></i> Department-wise Projects</h3></div>
+                <div class="pm-chart-box"><canvas id="chart-dept-pie"></canvas></div>
+              </div>
+            </div>
+
+            <div class="pm-chart-grid pm-chart-row-2">
+              <div class="pm-glass-card pm-span-2">
+                <div class="pm-card-head"><h3><i class="fa-solid fa-indian-rupee-sign"></i> Budget vs Actual Cost</h3></div>
+                <div class="pm-chart-box pm-chart-tall"><canvas id="chart-budget-line"></canvas></div>
+              </div>
+              <div class="pm-glass-card">
+                <div class="pm-card-head"><h3><i class="fa-solid fa-chart-area"></i> Monthly Progress</h3></div>
+                <div class="pm-chart-box pm-chart-tall"><canvas id="chart-monthly-area"></canvas></div>
+              </div>
+            </div>
+
+            <div class="pm-chart-grid pm-chart-row-3">
+              <div class="pm-glass-card">
+                <div class="pm-card-head"><h3><i class="fa-solid fa-arrow-trend-up"></i> Completion Trend</h3></div>
+                <div class="pm-chart-box"><canvas id="chart-completion-trend"></canvas></div>
+              </div>
+              <div class="pm-glass-card">
+                <div class="pm-card-head"><h3><i class="fa-solid fa-list-check"></i> Task Completion</h3></div>
+                <div class="pm-task-list" id="task-completion-list"></div>
+              </div>
+              <div class="pm-glass-card">
+                <div class="pm-card-head"><h3><i class="fa-solid fa-hourglass-half"></i> Upcoming Deadlines</h3></div>
+                <div class="pm-deadline-list" id="deadline-list"></div>
+              </div>
+              <div class="pm-glass-card">
+                <div class="pm-card-head"><h3><i class="fa-solid fa-table-cells"></i> Risk Matrix</h3></div>
+                <div class="pm-risk-matrix" id="risk-matrix"></div>
+              </div>
+            </div>
+
+            <div class="pm-glass-card pm-table-card">
+              <div class="pm-card-head">
+                <h3><i class="fa-solid fa-table"></i> Active Projects Overview</h3>
+                <button class="pm-btn pm-btn-sm" data-view-link="projects">View All</button>
+              </div>
+              <div class="pm-table-wrap">
+                <table id="projects-table-mini" class="display pm-datatable" style="width:100%"></table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== PROJECTS VIEW ===== -->
+          <section class="pm-view" id="view-projects">
+            <div class="pm-glass-card">
+              <div class="pm-card-head">
+                <h3><i class="fa-solid fa-diagram-project"></i> Project Registry</h3>
+                <div class="pm-filter-bar">
+                  <select id="filter-status"><option value="">All Status</option></select>
+                  <select id="filter-dept"><option value="">All Departments</option></select>
+                  <select id="filter-priority"><option value="">All Priority</option></select>
+                </div>
+              </div>
+              <div class="pm-table-wrap">
+                <table id="projects-table" class="display pm-datatable" style="width:100%"></table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== ANALYTICS VIEW ===== -->
+          <section class="pm-view" id="view-analytics">
+            <div class="pm-analytics-grid">
+              <div class="pm-glass-card"><div class="pm-card-head"><h3>Performance Index</h3></div><div class="pm-chart-box"><canvas id="chart-analytics-radar"></canvas></div></div>
+              <div class="pm-glass-card"><div class="pm-card-head"><h3>Resource Allocation</h3></div><div class="pm-chart-box"><canvas id="chart-resource-bar"></canvas></div></div>
+              <div class="pm-glass-card pm-span-2"><div class="pm-card-head"><h3>Department Performance</h3></div><div class="pm-chart-box pm-chart-tall"><canvas id="chart-dept-performance"></canvas></div></div>
+            </div>
+            <div class="pm-glass-card"><div class="pm-card-head"><h3>Analytics Summary</h3></div><div id="analytics-summary" class="pm-stats-summary"></div></div>
+          </section>
+
+          <!-- ===== REPORTS VIEW ===== -->
+          <section class="pm-view" id="view-reports">
+            <div class="pm-reports-grid" id="reports-grid"></div>
+            <div class="pm-glass-card pm-report-preview" id="report-preview" hidden>
+              <div class="pm-card-head">
+                <h3 id="report-preview-title">Report Preview</h3>
+                <div class="pm-report-actions">
+                  <button class="pm-btn pm-btn-sm" id="export-report-pdf"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+                  <button class="pm-btn pm-btn-sm" id="export-report-excel"><i class="fa-solid fa-file-excel"></i> Excel</button>
+                </div>
+              </div>
+              <div id="report-preview-body"></div>
+            </div>
+          </section>
+
+          <!-- ===== EXCEL DATA VIEW ===== -->
+          <section class="pm-view" id="view-excel">
+            <div class="pm-glass-card">
+              <div class="pm-card-head">
+                <h3><i class="fa-solid fa-file-excel"></i> Excel Analytics</h3>
+                <label class="pm-btn pm-btn-upload">
+                  <i class="fa-solid fa-upload"></i> Upload Excel
+                  <input type="file" id="excel-upload" accept=".xls,.xlsx" hidden />
+                </label>
+              </div>
+              <div class="pm-excel-toolbar">
+                <label>Sheet:</label>
+                <select id="excel-sheet-select"></select>
+                <label>Filter Column:</label>
+                <select id="excel-col-filter"></select>
+                <input type="text" id="excel-search" placeholder="Search data..." />
+                <button class="pm-btn pm-btn-sm" id="excel-export-processed"><i class="fa-solid fa-download"></i> Download Processed</button>
+                <span id="excel-status" class="pm-status-text"></span>
+              </div>
+              <div class="pm-excel-kpis" id="excel-kpis"></div>
+              <div class="pm-excel-charts">
+                <div class="pm-glass-card pm-excel-chart-card"><canvas id="excel-auto-chart-1"></canvas></div>
+                <div class="pm-glass-card pm-excel-chart-card"><canvas id="excel-auto-chart-2"></canvas></div>
+              </div>
+              <div class="pm-pivot-wrap" id="excel-pivot"></div>
+              <div class="pm-table-wrap pm-excel-table-wrap">
+                <table id="excel-data-table" class="display pm-datatable" style="width:100%"></table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== TIMELINE / GANTT VIEW ===== -->
+          <section class="pm-view" id="view-timeline">
+            <div class="pm-glass-card">
+              <div class="pm-card-head">
+                <h3><i class="fa-solid fa-bars-staggered"></i> Project Gantt Timeline</h3>
+                <div class="pm-gantt-legend">
+                  <span><i class="gantt-dot completed"></i> Completed</span>
+                  <span><i class="gantt-dot running"></i> Running</span>
+                  <span><i class="gantt-dot delayed"></i> Delayed</span>
+                  <span><i class="gantt-dot milestone"></i> Milestone</span>
+                </div>
+              </div>
+              <div class="pm-gantt-scroll">
+                <div class="pm-gantt" id="gantt-container"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== CALENDAR VIEW ===== -->
+          <section class="pm-view" id="view-calendar">
+            <div class="pm-calendar-layout">
+              <div class="pm-glass-card pm-calendar-main">
+                <div class="pm-card-head">
+                  <h3><i class="fa-solid fa-calendar"></i> <span id="cal-month-label"></span></h3>
+                  <div class="pm-cal-nav">
+                    <button class="pm-icon-btn" id="cal-prev"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="pm-btn pm-btn-sm" id="cal-today">Today</button>
+                    <button class="pm-icon-btn" id="cal-next"><i class="fa-solid fa-chevron-right"></i></button>
+                  </div>
+                </div>
+                <div class="pm-calendar-grid" id="calendar-grid"></div>
+              </div>
+              <div class="pm-glass-card pm-calendar-sidebar">
+                <h4>Upcoming Events</h4>
+                <div id="calendar-events"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== TASKS VIEW ===== -->
+          <section class="pm-view" id="view-tasks">
+            <div class="pm-tasks-grid" id="tasks-board"></div>
+          </section>
+
+          <!-- ===== DEPARTMENTS VIEW ===== -->
+          <section class="pm-view" id="view-departments">
+            <div class="pm-dept-grid" id="dept-cards"></div>
+          </section>
+
+          <!-- ===== DOCUMENTS VIEW ===== -->
+          <section class="pm-view" id="view-documents">
+            <div class="pm-glass-card">
+              <div class="pm-card-head"><h3><i class="fa-solid fa-folder-open"></i> Project Documents</h3></div>
+              <div class="pm-doc-grid" id="doc-grid"></div>
+            </div>
+          </section>
+
+          <!-- ===== AI ASSISTANT VIEW ===== -->
+          <section class="pm-view" id="view-ai">
+            <div class="pm-glass-card pm-ai-panel">
+              <div class="pm-ai-header">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                <div>
+                  <h3>BEL Smart Search</h3>
+                  <p>Search by INC Code, Project ID, Drawing Number, NSN, keywords, or description. Project information only.</p>
+                </div>
+              </div>
+              <div class="pm-ai-search-box">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="ai-search-input" placeholder="e.g., INC-108, DRW-RS-108, Akash Missile..." autofocus />
+              </div>
+              <div id="ai-search-results" class="pm-ai-results"></div>
+              <div id="ai-search-empty" class="pm-ai-empty">
+                <i class="fa-solid fa-database"></i>
+                <p>Enter a search term to find matching BEL projects instantly.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== SETTINGS VIEW ===== -->
+          <section class="pm-view" id="view-settings">
+            <div class="pm-settings-grid">
+              <div class="pm-glass-card">
+                <h3><i class="fa-solid fa-user"></i> Profile</h3>
+                <div id="settings-profile"></div>
+              </div>
+              <div class="pm-glass-card">
+                <h3><i class="fa-solid fa-palette"></i> Display</h3>
+                <label class="pm-toggle"><input type="checkbox" id="setting-animations" checked /> Enable animations</label>
+                <label class="pm-toggle"><input type="checkbox" id="setting-compact" /> Compact mode</label>
+              </div>
+              <div class="pm-glass-card">
+                <h3><i class="fa-solid fa-bell"></i> Notifications</h3>
+                <label class="pm-toggle"><input type="checkbox" id="setting-notif-email" checked /> Email alerts</label>
+                <label class="pm-toggle"><input type="checkbox" id="setting-notif-deadline" checked /> Deadline reminders</label>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== ADMIN VIEW ===== -->
+          <section class="pm-view" id="view-admin" data-admin-only>
+            <div class="pm-admin-kpi" id="admin-kpi-grid"></div>
+            <div class="pm-admin-grid">
+              <div class="pm-glass-card"><div class="pm-card-head"><h3>Department Statistics</h3></div><div id="admin-dept-stats"></div></div>
+              <div class="pm-glass-card"><div class="pm-card-head"><h3>Recent Uploads</h3></div><div id="admin-recent-uploads"></div></div>
+              <div class="pm-glass-card"><div class="pm-card-head"><h3>Project Approvals</h3></div><div id="admin-approvals"></div></div>
+              <div class="pm-glass-card"><div class="pm-card-head"><h3>Pending Requests</h3></div><div id="admin-pending"></div></div>
+              <div class="pm-glass-card pm-span-2"><div class="pm-card-head"><h3>Audit Logs</h3></div><div id="admin-audit"></div></div>
+              <div class="pm-glass-card"><div class="pm-card-head"><h3>System Usage</h3></div><div class="pm-chart-box"><canvas id="chart-system-usage"></canvas></div></div>
+              <div class="pm-glass-card"><div class="pm-card-head"><h3>User Activity</h3></div><div id="admin-user-activity"></div></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ===== PROJECT DETAILS SLIDING PANEL ===== -->
+    <div class="pm-overlay" id="panel-overlay"></div>
+    <aside class="pm-detail-panel" id="detail-panel">
+      <div class="pm-panel-head">
+        <h3><i class="fa-solid fa-folder-open"></i> Project Details</h3>
+        <button class="pm-icon-btn" id="close-panel"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="pm-panel-body" id="panel-body"></div>
+    </aside>
+
+    <!-- ===== FLOATING BEL SMART SEARCH ===== -->
+    <button class="pm-fab" id="fab-search" title="BEL Smart Search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+    <div class="pm-float-search" id="float-search">
+      <div class="pm-float-head">
+        <strong><i class="fa-solid fa-magnifying-glass-chart"></i> BEL Smart Search</strong>
+        <button class="pm-icon-btn" id="close-float-search"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <input type="text" id="float-search-input" placeholder="Search INC, Project ID, Drawing, NSN..." />
+      <div id="float-search-results" class="pm-float-results"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>
